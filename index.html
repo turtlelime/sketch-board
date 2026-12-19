@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Sketch Board — Turtlelime</title>
+<meta name="description" content="Free online whiteboard to sketch logo ideas, website wireframes and mind-maps. No sign-up, no watermark. A free tool by Turtlelime — Branding & Web Development.">
+<link rel="icon" href="assets/turtlelime-logo.jpg">
+<link rel="stylesheet" href="https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/prod/index.css">
+<style>
+  :root{
+    --cream:#FFF8DC; --lime:#84CC16; --lime-light:#A3E635; --lime-pale:#ECFCCB;
+    --dark:#14532D; --ink:#111827; --muted:#4B5563; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;position:relative;overflow-x:hidden}
+  .blob{position:fixed;border-radius:50%;background:var(--lime-light);opacity:.35;z-index:0;pointer-events:none}
+  .blob.a{width:340px;height:340px;top:-140px;right:-120px}
+  .blob.b{width:260px;height:260px;bottom:-110px;left:-100px}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:56px;height:56px;object-fit:cover;border-radius:14px;background:#fff}
+  .wordmark{font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1}
+  .wordmark .lime{color:var(--lime)}
+  .tagline{font-size:11px;letter-spacing:2.5px;font-weight:700;color:var(--dark);margin-top:4px}
+  .pill{background:var(--dark);color:#fff;font-weight:700;font-size:12px;letter-spacing:1.5px;padding:8px 16px;border-radius:999px}
+  h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:34px 0 10px;letter-spacing:-1px}
+  h1 .lime{color:var(--lime)}
+  .sub{color:var(--muted);font-size:17px;max-width:680px;margin:0 0 26px}
+  .card{background:var(--card);border:2px solid var(--lime);border-radius:22px;padding:14px;box-shadow:0 12px 32px rgba(20,83,45,.10)}
+  #board{height:min(72vh,760px);min-height:480px;border-radius:14px;overflow:hidden;position:relative;background:#fff}
+  #board .loading{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:24px;font-size:15px}
+  #board .loading strong{color:var(--dark);font-size:18px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  button{border:0;border-radius:999px;padding:13px 26px;font-size:15px;font-weight:700;cursor:pointer}
+  .primary{background:var(--lime);color:#fff}
+  .primary:hover{background:#65A30D}
+  .ghost{background:#fff;border:2px solid var(--lime);color:var(--dark)}
+  #status{font-size:14px;color:var(--dark);font-weight:600}
+  .features{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .features span{background:#fff;border:1.5px solid var(--lime);color:var(--dark);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+  footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+  footer .services{font-weight:600;color:var(--dark)}
+  footer a{color:var(--dark)}
+  .sitepill{display:inline-block;background:var(--dark);color:#fff!important;text-decoration:none;font-weight:700;padding:7px 18px;border-radius:999px;margin-top:6px}
+</style>
+<script>
+  window.EXCALIDRAW_ASSET_PATH = "https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/prod/";
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react/jsx-runtime": "https://esm.sh/react@19.0.0/jsx-runtime",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client"
+  }
+}
+</script>
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="assets/turtlelime-logo.jpg" alt="Turtlelime logo">
+      <div>
+        <div class="wordmark">turtle<span class="lime">lime</span></div>
+        <div class="tagline">BRANDING &amp; WEB DEVELOPMENT</div>
+      </div>
+    </div>
+    <div class="pill">FREE TOOL</div>
+  </header>
+
+  <h1>Sketch Board<br><span class="lime">Draw Your Ideas Free</span></h1>
+  <p class="sub">Sketch logo ideas, website wireframes and brand mind-maps on a free online whiteboard. No sign-up, no watermark — your drawing auto-saves in this browser, and you can export it as PNG or SVG from the board menu.</p>
+
+  <div class="card">
+    <div id="board">
+      <div class="loading" id="loading">
+        <strong>Loading your sketch board…</strong>
+        <span>First load downloads the board (internet needed). After that it opens fast.</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="fullscreenBtn">Open Full Screen</button>
+      <button class="ghost" id="clearSaveBtn">Clear Saved Drawing</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <div class="features">
+    <span>100% free</span><span>No watermark</span><span>No sign-up</span>
+    <span>Auto-saves in your browser</span><span>Export PNG / SVG</span>
+  </div>
+
+  <footer>
+    <div class="services">Branding &amp; Brand Identity | Web Development | UI/UX Design | Digital Strategy</div>
+    <div>Where Turtle Meets Lime · Made with 💚 by Turtlelime</div>
+    <a class="sitepill" href="https://www.turtlelime.com" target="_blank" rel="noopener">www.turtlelime.com</a>
+    <div style="margin-top:14px;font-size:12px">
+      Whiteboard powered by <a href="https://github.com/excalidraw/excalidraw" target="_blank" rel="noopener">Excalidraw</a> (MIT) ·
+      <a href="https://github.com/facebook/react" target="_blank" rel="noopener">React</a> (MIT).
+      Full licence texts are in the <a href="licenses/EXCALIDRAW-MIT.txt">licenses folder</a> · <a href="NOTICE.txt">NOTICE</a>
+    </div>
+  </footer>
+</div>
+
+<script type="module">
+import React from "react";
+import { createRoot } from "react-dom/client";
+import * as ExcalidrawLib from "https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/prod/index.js?external=react,react-dom";
+
+const SAVE_KEY = "turtlelime-sketch-board-v1";
+const statusEl = document.getElementById("status");
+let saveTimer = null;
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.elements)) return null;
+    return {
+      elements: data.elements,
+      appState: { viewBackgroundColor: data.viewBackgroundColor || "#ffffff" },
+      scrollToContent: true
+    };
+  } catch (e) { return null; }
+}
+
+function onChange(elements, appState) {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      const live = elements.filter(el => !el.isDeleted);
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        elements: live,
+        viewBackgroundColor: appState.viewBackgroundColor
+      }));
+      statusEl.textContent = live.length ? "Auto-saved in this browser ✓" : "";
+    } catch (e) {
+      statusEl.textContent = "Auto-save full — export your drawing from the board menu.";
+    }
+  }, 600);
+}
+
+const initialData = loadSaved();
+const App = () => React.createElement(ExcalidrawLib.Excalidraw, {
+  initialData: initialData || undefined,
+  onChange,
+  langCode: "en",
+  theme: "light",
+  UIOptions: {
+    canvasActions: {
+      export: { saveFileToDisk: true },
+      loadScene: true,
+      saveToActiveFile: false,
+      toggleTheme: false
+    }
+  }
+});
+
+createRoot(document.getElementById("board")).render(React.createElement(App));
+window.__sketchBoardLoaded = true;
+if (initialData) statusEl.textContent = "Your saved drawing was restored ✓";
+
+document.getElementById("fullscreenBtn").addEventListener("click", () => {
+  const board = document.getElementById("board");
+  if (board.requestFullscreen) board.requestFullscreen();
+});
+document.getElementById("clearSaveBtn").addEventListener("click", () => {
+  localStorage.removeItem(SAVE_KEY);
+  statusEl.textContent = "Saved drawing cleared. Reload the page for a blank board.";
+});
+</script>
+<script>
+  setTimeout(function () {
+    if (!window.__sketchBoardLoaded) {
+      var el = document.getElementById("loading");
+      if (el) el.innerHTML = "<strong>Board could not load</strong><span>Check your internet connection and reload the page. The board downloads from a CDN on first load.</span>";
+    }
+  }, 20000);
+</script>
+</body>
+</html>

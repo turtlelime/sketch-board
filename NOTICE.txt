@@ -1,0 +1,22 @@
+Turtlelime Sketch Board — Third-Party Notices
+=============================================
+
+This tool's page, design and glue code are by Turtlelime.
+It uses the following open-source components, loaded unmodified
+from a CDN at pinned versions:
+
+1. Excalidraw (@excalidraw/excalidraw 0.18.0)
+   Copyright (c) 2020 Excalidraw
+   Source: https://github.com/excalidraw/excalidraw
+   Licensed under the MIT License.
+   Full text: licenses/EXCALIDRAW-MIT.txt
+   Changes: none. Embedded as a React component in a Turtlelime
+   branded page; the Excalidraw name is credited in the footer and
+   is not used as Turtlelime's own brand.
+
+2. React and ReactDOM (19.0.0)
+   Copyright (c) Meta Platforms, Inc. and affiliates.
+   Source: https://github.com/facebook/react
+   Licensed under the MIT License.
+   Full text: licenses/REACT-MIT.txt
+   Changes: none.
